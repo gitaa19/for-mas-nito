@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Mas Nito </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6dd5fa,#2980b9);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+
+    width:500px;
+    max-width:90%;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+h1{
+    color:#ff4f81;
+    margin-bottom:15px;
+}
+
+p{
+
+    color:#666;
+    margin-bottom:20px;
+
+}
+
+button{
+
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    background:#ff4f81;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.1);
+
+}
+
+#surat{
+
+    display:none;
+    margin-top:30px;
+    animation:fade 1.5s;
+
+}
+
+#surat h2{
+
+    color:#ff4f81;
+    margin-bottom:10px;
+
+}
+
+#surat p{
+
+    line-height:1.8;
+    color:#444;
+
+}
+
+iframe{
+
+    margin-top:25px;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.heart{
+
+position:absolute;
+color:pink;
+font-size:20px;
+animation:fall linear infinite;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100vh);
+opacity:1;
+}
+
+100%{
+
+transform:translateY(100vh);
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Hai Mas Nito </h1>
+
+<p>Aku punya sesuatu buat kamu...</p>
+
+<button onclick="bukaSurat()">
+💌 Buka
+</button>
+
+<div id="surat">
+
+<h2>Untuk Mas Nito 🌈</h2>
+
+<p id="typing"></p>
+
+<div style="margin-top:20px;">
+
+<iframe
+style="border-radius:12px"
+src="https://open.spotify.com/embed/track/5BgZ1bi8xeWVxmg12RfWzv"
+width="100%"
+height="152"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const text =
+`Semoga setiap langkahmu selalu ditemani kebahagiaan, kesehatan, dan orang-orang yang menyayangimu.
+
+Kalau suatu hari kamu merasa lelah, semoga kamu selalu ingat kalau setelah hujan pasti akan muncul pelangi. Kurangi minum dan rokok nya yeee.
+
+Semoga lagu ini bisa menemani harimu.
+
+😊`;
+
+let i=0;
+
+function bukaSurat(){
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("surat").style.display="block";
+
+ketik();
+
+}
+
+function ketik(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(ketik,40);
+
+}
+
+}
+
+function hati(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+}
+
+setInterval(hati,300);
+
+</script>
+
+</body>
+</html>
